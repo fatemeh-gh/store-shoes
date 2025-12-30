@@ -6,3 +6,6 @@
   --text-light: #fff;
   --bg-light: #f9f9f9;
 }
+body {
+  font-family: "Vazirmatn", sans-serif;
+}

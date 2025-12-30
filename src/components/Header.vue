@@ -1,6 +1,6 @@
 <template>
   <header class="header">
-    <div class="logo">اسپرت کفش</div>
+    <router-link to="/" class="logo">اسپرت کفش</router-link>
 
     <nav :class="{ open: mobileMenu }">
       <router-link to="/">خانه</router-link>
@@ -9,9 +9,11 @@
       <router-link to="/contact">ارتباط با ما</router-link>
       <router-link to="/cart">سبد خرید</router-link>
     </nav>
-
+    <!-- دکمه همبرگری-->
     <button class="menu-btn" @click="mobileMenu = !mobileMenu">
-      <img src="../assets/images/icons8-menu-50.png" alt="menu" />
+      <span :class="{ bar1: true, change: mobileMenu }"></span>
+      <span :class="{ bar2: true, change: mobileMenu }"></span>
+      <span :class="{ bar3: true, change: mobileMenu }"></span>
     </button>
   </header>
 </template>
@@ -24,20 +26,25 @@ const mobileMenu = ref(false);
 
 <style scoped>
 .header {
-  width: 100%;
+  top: 0;
+  left: 0;
+  right: 0;
   padding: 20px 40px;
   background: var(--primary);
   color: #fff;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  position: relative; /* لازم */
+  position: fixed;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
 }
 
 .logo {
-  font-size: 24px;
+  font-size: 25px;
   font-weight: bold;
   color: var(--accent);
+  text-decoration: none;
 }
 
 /* لینک‌ها در دسکتاپ */
@@ -46,13 +53,51 @@ nav {
   gap: 25px;
 }
 
+nav a {
+  color: #ffd700;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #fff;
+  transform: scale(1.05);
+}
+
 .menu-btn {
   display: none; /* دسکتاپ */
+  flex-direction: column;
   background: none;
   border: none;
   cursor: pointer;
+  padding: 0;
+  width: 28px;
+  height: 22px;
+  justify-content: space-between;
 }
 
+.menu-btn span {
+  display: block;
+  height: 3px;
+  width: 100%;
+  background-color: var(--accent);
+  border-radius: 3px;
+  transition: 0.3s;
+}
+
+.menu-btn .change.bar1 {
+  transform: rotate(-45deg);
+  translate: (-5px, 6px);
+}
+.menu-btn .change.bar2 {
+  opacity: 0;
+}
+.menu-btn .change.bar3 {
+  transform: rotate(-45deg);
+  translate: (-5px, 6px);
+}
 /* موبایل */
 @media (max-width: 768px) {
   .menu-btn {
@@ -60,12 +105,13 @@ nav {
   }
 
   nav {
-    position: absolute;
+    position: fixed;
     top: 80px;
     right: 0;
     background: var(--primary);
     width: 75%;
     height: calc(100vh - 80px);
+    display: flex;
     flex-direction: column;
     align-items: center;
     padding: 30px;

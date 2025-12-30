@@ -1,15 +1,15 @@
 import About from "@/pages/About.vue";
-import Cart from "@/pages/cart.vue";
+import Cart from "@/pages/Cart.vue";
 import Contact from "@/pages/Contact.vue";
 import Home from "@/pages/Home.vue";
-import Productdetails from "@/pages/productDetails.vue";
+import productDetails from "@/pages/productDetails.vue";
 import Products from "@/pages/Products.vue";
 import { createRouter, createWebHashHistory } from "vue-router";
 
 const routes = [
   { path: "/", component: Home },
   { path: "/products", component: Products },
-  { path: "/products/:id", component: Productdetails },
+  { path: "/product/:id", component: productDetails },
   { path: "/about", component: About },
   { path: "/contact", component: Contact },
   { path: "/cart", component: Cart },

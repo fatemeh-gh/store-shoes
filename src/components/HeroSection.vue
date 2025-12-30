@@ -21,6 +21,7 @@
   background: var(--primary);
   color: white;
   border-radius: 0 0 20px 20px;
+  margin-top: 100px;
 }
 
 .content {

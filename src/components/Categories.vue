@@ -56,11 +56,7 @@ const categories = ref([
 ]);
 
 function goTo(categorySlug) {
-  router.push({ path: "/products", query: { category: categorySlug } }).catch((err) => {
-    if (err && err.name !== "NavigationDuplicated") {
-      console.error("router push error:", err);
-    }
-  });
+  router.push({ path: "/products", query: { category: categorySlug } });
 }
 </script>
 
@@ -98,13 +94,17 @@ function goTo(categorySlug) {
 
 .category-card img {
   width: 120px;
-  height: auto;
+  height: 120px;
+  object-fit: cover;
   margin-bottom: 15px;
 }
 
 .category-card h3 {
   font-size: 20px;
   color: var(--accent);
+}
+.category-card:hover h3 {
+  color: white;
 }
 
 @media (max-width: 900px) {

@@ -60,7 +60,7 @@ const products = [
   padding: 20px;
   border-radius: 16px;
   text-align: center;
-  color: white;
+  color: var(--text-dark);
   box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
   transition: 0.3s;
 }
@@ -71,7 +71,7 @@ const products = [
 .product-card img {
   width: 180px;
   height: 180px;
-  object-fit: contain;
+  object-fit: cover;
   margin-bottom: 15px;
 }
 .price {
